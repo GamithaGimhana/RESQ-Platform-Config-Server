@@ -1,0 +1,57 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: incident-service-route
+          uri: lb://incident-service
+          predicates:
+            - Path=/api/v1/incidents/**
+          filters:
+            - name: AuthenticationFilter
+            - name: RequestHeaderModifierFilter
+
+        - id: response-service-route
+          uri: lb://response-service
+          predicates:
+            - Path=/api/v1/response/**
+          filters:
+            - name: AuthenticationFilter
+            - name: RequestHeaderModifierFilter
+
+        - id: evidence-service-route
+          uri: lb://evidence-service
+          predicates:
+            - Path=/api/v1/evidence/**
+          filters:
+            - name: AuthenticationFilter
+            - name: RequestHeaderModifierFilter
+
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            exposedHeaders:
+              - Authorization
+              - X-Trace-Id
+              - Content-Disposition
+
+jwt:
+  secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+  expiration: 86400000
