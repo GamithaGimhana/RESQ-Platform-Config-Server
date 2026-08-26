@@ -1,24 +1,24 @@
 # RESQ — Spring Cloud Config Server (`resq-config-server`)
 
 ## Student & Assessment Details
-- **Student Name:** Gamitha
-- **Student Number:** HDSE-ITS2130-ECA
-- **Slack Handle:** `@gamitha`
-- **GCP Project ID:** `resq-enterprise-cloud`
+- **Student Name:** H.V.Gamitha Gimhana Jayasanka
+- **Student ID / Number:** 241711007
+- **Slack Handle:** Gamitha Gimhana
+- **GCP Project ID:** `resq-enterprise-cloud-01`
 - **Course:** ITS 2130 — Enterprise Cloud Architecture
 
 ---
 
 ## 1. Project Description
-`resq-config-server` is the centralized, externalized configuration repository for the entire RESQ microservices platform. It manages environment-specific properties, connection configurations, rate limits, circuit breaker thresholds, and routing tables across all environments (local, staging, production on GCP).
+`resq-config-server` is the centralized, externalized configuration repository for the entire RESQ microservices platform. It manages environment-specific properties, database connection configurations (Cloud SQL MySQL, Centralized MongoDB), rate limits, circuit breaker thresholds, and routing tables across all environments (local and production on GCP).
 
 ---
 
 ## 2. Technology Stack
-- **Runtime:** Java 17 / 25
+- **Runtime:** Java 25 / 21 LTS
 - **Framework:** Spring Boot 3.3.5, Spring Cloud 2023.0.3 (Spring Cloud Config Server)
 - **Service Discovery Client:** Netflix Eureka Client
-- **Process Management:** PM2 on GCP Compute Engine VM
+- **Process Management:** PM2 on GCP Compute Engine Multi-Zone MIG
 - **Monitoring & Health Checks:** Spring Boot Actuator (`/actuator/health`, `/actuator/info`)
 
 ---
@@ -28,8 +28,8 @@
 |---|---|---|
 | **Global Platform** | `classpath:/config-repo/application.yml` | Logging patterns, global Eureka intervals, actuator exposure |
 | **Incident Service** | `classpath:/config-repo/incident-service.yml` | Cloud SQL MySQL Hikari pool, JPA, Flyway, Resilience4j |
-| **Response Service** | `classpath:/config-repo/response-service.yml` | MongoDB connection URI, index creation |
-| **Evidence Service** | `classpath:/config-repo/evidence-service.yml` | MongoDB URI, GCS bucket settings, Firestore settings |
+| **Response Service** | `classpath:/config-repo/response-service.yml` | Centralized VPC MongoDB connection URI, index creation |
+| **Evidence Service** | `classpath:/config-repo/evidence-service.yml` | Centralized MongoDB URI, GCS bucket settings, Firestore settings |
 | **API Gateway** | `classpath:/config-repo/api-gateway.yml` | Gateway routes, JWT secret, CORS policies |
 
 ---
@@ -55,7 +55,7 @@ java -jar target/resq-config-server-1.0.0.jar
 ## 5. Production Deployment on GCP Compute Engine (PM2)
 ```bash
 # Start with PM2
-pm2 start target/resq-config-server-1.0.0.jar --name "resq-config-server" -- -Dspring.profiles.active=native
+pm2 start /opt/resq/apps/resq-config-server-1.0.0.jar --name "resq-config-server" -- -Dspring.profiles.active=native,production
 
 # Persist across reboots
 pm2 save
