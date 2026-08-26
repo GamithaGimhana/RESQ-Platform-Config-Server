@@ -6,5 +6,5 @@ spring:
     name: response-service
   data:
     mongodb:
-      uri: ${MONGODB_URI:mongodb://localhost:27017/resq_response}
+      uri: ${MONGODB_URI:mongodb://10.10.1.10:27017/resq_response}
       auto-index-creation: true
