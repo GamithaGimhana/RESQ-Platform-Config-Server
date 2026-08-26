@@ -5,9 +5,9 @@ spring:
   application:
     name: incident-service
   datasource:
-    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:resq_incident}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-    username: ${MYSQL_USERNAME:root}
-    password: ${MYSQL_PASSWORD:Ijse@1234}
+    url: jdbc:mysql://${MYSQL_HOST:10.59.0.2}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:resq_incident}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${MYSQL_USERNAME:resq_admin}
+    password: ${MYSQL_PASSWORD:ResqSecurePassword2026!}
     driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
       maximum-pool-size: 15
