@@ -19,8 +19,8 @@ eureka:
   client:
     service-url:
       defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
-    register-with-eureka: ${REGISTER_WITH_EUREKA:true}
-    fetch-registry: ${FETCH_REGISTRY:true}
+    register-with-eureka: ${REGISTER_WITH_EUREKA:false}
+    fetch-registry: ${FETCH_REGISTRY:false}
 
 management:
   endpoints:
